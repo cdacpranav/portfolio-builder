@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealAnimations();
   initSkillTabs();
   initSkillBars();
-  initContactForm();
 });
 
 /* ================================================================
@@ -213,30 +212,3 @@ function animateSkillBarsInPanel(panel) {
   });
 }
 
-/* ================================================================
-   CONTACT FORM — Frontend Simulation
-   ================================================================ */
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('.btn-submit');
-    const originalContent = btn.innerHTML;
-
-    btn.innerHTML = '<span>Sending...</span>';
-    btn.disabled = true;
-    btn.style.opacity = '0.7';
-
-    setTimeout(() => {
-      form.innerHTML = `
-        <div class="form-success">
-          <div class="success-icon">✅</div>
-          <h3>Message Sent!</h3>
-          <p>Thank you for reaching out. I will get back to you shortly.</p>
-        </div>
-      `;
-    }, 1200);
-  });
-}
